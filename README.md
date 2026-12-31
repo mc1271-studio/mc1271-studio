@@ -18,14 +18,25 @@ MC1271 是 MC1271 Studio（独立软件与游戏开发工作室）的公开开�
 | MC1271 Loader | Independent Minecraft Java mod-loading engine / 自研 Java 版模组加载引擎 | [Releases](https://github.com/mc1271-studio/MC1271-Loader/releases) |
 | MC1271 Symbol Arcade | Windows symbol-based arcade games in C++ and assembly / 符号街机小游戏 | [Releases](https://github.com/mc1271-studio/MC1271-Symbol-Arcade/releases) |
 
+## Development portfolio / 开发领域
+
+MC1271 Studio is not a single-game project. The public portfolio includes separate software products in several categories; each has its own source or distribution page and version history.
+
+- **Programming language and developer tools / 编程语言与开发工具:** MC1271 Language, its SDK and Studio editor, with a live [Web Playground](https://mc1271.dpdns.org/playground) that runs compatible code in the browser. [Language release history](https://github.com/mc1271-studio/MC1271-Language/releases).
+- **Minecraft Java launcher / Minecraft 启动器:** MC1271 Launcher, independent version management and launcher utilities, with Windows and Linux distributions. [Official download catalog](https://mc1271.dpdns.org/downloads) · [Exact-byte backup mirrors](https://github.com/mc1271-studio/MC1271-Launcher/releases/tag/download-mirror-20261231).
+- **Minecraft Java mod loading / 模组加载引擎:** MC1271 Loader is a separate project from the Launcher and OrbitRush. [Source and releases](https://github.com/mc1271-studio/MC1271-Loader).
+- **Software distribution and verification / 软件分发与验证:** MC1271 Signer is a file/package signing and verification toolkit. [Project releases](https://github.com/mc1271-studio/MC1271-Signer/releases).
+- **Symbol-rendered games / 符号游戏:** MC1271 Symbol Arcade uses C++ and assembly for a separate Windows arcade collection. [Project releases](https://github.com/mc1271-studio/MC1271-Symbol-Arcade/releases).
+- **3D flight game / 三维飞行游戏:** OrbitRush is one game in this portfolio, with Windows and Android stable releases, Windows daily-challenge preview, and a separate unsigned iOS developer preview. [Project releases](https://github.com/mc1271-studio/OrbitRush/releases).
+
 ## Release snapshot / 公开版本
 
 <!-- release-catalog:start -->
 | Project | Stable | Preview |
 |---|---|---|
 | MC1271 Language | [v0.7.0](https://github.com/mc1271-studio/MC1271-Language/releases/tag/v0.7.0) | [v0.8.0-preview.1](https://github.com/mc1271-studio/MC1271-Language/releases/tag/v0.8.0-preview.1) |
-| MC1271 Launcher | [Official downloads](https://mc1271.dpdns.org/downloads?lang=en) | See official site |
-| OrbitRush | [v1.3.0](https://github.com/mc1271-studio/OrbitRush/releases/tag/v1.3.0) | [v1.3.0-ios-unsigned.1](https://github.com/mc1271-studio/OrbitRush/releases/tag/v1.3.0-ios-unsigned.1) |
+| MC1271 Launcher | [2.3.68 Windows](https://mc1271.dpdns.org/local-download/b232520d9ae88bf46d89db09e27921d6f7be67a7c6349785ca98424db3407347) · [2.3.61 Linux](https://mc1271.dpdns.org/local-download/779fdd91df71d3baacafba646a9a49b4f4cdf4f427e0369eba1a1e0998fd08f5) | [2.3.69 Windows manual preview](https://mc1271.dpdns.org/local-download/3ae57a8575a06a827f925522d813d2634c2166e9d752d526e1e980d253680edf) |
+| OrbitRush | [v1.3.0 Windows/Android](https://github.com/mc1271-studio/OrbitRush/releases/tag/v1.3.0) | [v1.4.0-preview.1 Windows](https://github.com/mc1271-studio/OrbitRush/releases/tag/v1.4.0-preview.1) · [v1.3.0-ios-unsigned.1](https://github.com/mc1271-studio/OrbitRush/releases/tag/v1.3.0-ios-unsigned.1) |
 | MC1271 Signer | [v1.0.0](https://github.com/mc1271-studio/MC1271-Signer/releases/tag/v1.0.0) | — |
 | MC1271 Loader | [v1.1.0](https://github.com/mc1271-studio/MC1271-Loader/releases/tag/v1.1.0) | — |
 | MC1271 Symbol Arcade | [v1.0.0](https://github.com/mc1271-studio/MC1271-Symbol-Arcade/releases/tag/v1.0.0) | — |
