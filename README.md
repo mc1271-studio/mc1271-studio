@@ -11,7 +11,7 @@ MC1271 是 MC1271 Studio（独立软件与游戏开发工作室）的公开开�
 
 | Project | Description / 简介 | Official links |
 | --- | --- | --- |
-| MC1271 Language & Studio | Scripting language, SDK and Windows code editor / 自研脚本语言、SDK 与代码编辑器 | [Source](https://github.com/mc1271-studio/MC1271-Language) · [Releases](https://github.com/mc1271-studio/MC1271-Language/releases) |
+| MC1271 Language & Studio | Scripting language, SDK and Windows code editor / 自研脚本语言、SDK 与代码编辑器 | [Source](https://github.com/mc1271-studio/MC1271-Language) · [Releases](https://github.com/mc1271-studio/MC1271-Language/releases) · [Web Playground](https://mc1271.dpdns.org/playground) |
 | MC1271 Launcher | Independent Minecraft Java launcher and management utilities / 独立 Minecraft Java 启动器与管理工具 | [Public source](https://github.com/mc1271-studio/MC1271-Launcher) · [Official downloads](https://mc1271.dpdns.org/downloads?lang=en) |
 | OrbitRush | 3D arcade flight game for Windows and Android; iOS developer preview / 3D 飞行街机游戏 | [Source & releases](https://github.com/mc1271-studio/OrbitRush/releases) |
 | MC1271 Signer | File and package signing and verification toolkit / 文件与软件包签名校验工具 | [Releases](https://github.com/mc1271-studio/MC1271-Signer/releases) |
@@ -29,6 +29,7 @@ MC1271 是 MC1271 Studio（独立软件与游戏开发工作室）的公开开�
 | MC1271 Signer | [v1.0.0](https://github.com/mc1271-studio/MC1271-Signer/releases/tag/v1.0.0) | — |
 | MC1271 Loader | [v1.1.0](https://github.com/mc1271-studio/MC1271-Loader/releases/tag/v1.1.0) | — |
 | MC1271 Symbol Arcade | [v1.0.0](https://github.com/mc1271-studio/MC1271-Symbol-Arcade/releases/tag/v1.0.0) | — |
+| MC1271 Web Playground | — | [0.8.0 Web Preview 1](https://mc1271.dpdns.org/playground) |
 <!-- release-catalog:end -->
 
 The official website and individual repository release pages are authoritative sources for current versions, supported platforms, preview status, and downloads. Preview releases are not stable releases. Consult the project-specific documentation and licenses. MC1271 Studio is independent and not affiliated with Mojang, Microsoft, Google or other third-party platform owners.
