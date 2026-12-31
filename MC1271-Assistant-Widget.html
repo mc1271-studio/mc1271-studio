@@ -1,0 +1,199 @@
+<!-- MC1271 Studio floating assistant: insert once before </body>. Requires same-origin POST /api/assistant. -->
+<style>/* Scoped UI for contact and widget. No global reset. */
+.mc-assistant{--mc-bg:#111b2a;--mc-card:#152337;--mc-border:#31465d;--mc-muted:#9fb1c6;--mc-ink:#edf6ff;--mc-accent:#75e7ce;--mc-user:#20364a;display:grid;gap:10px;color:var(--mc-ink);min-width:0;font:14px/1.55 "Segoe UI",system-ui,sans-serif}
+.mc-assistant *{box-sizing:border-box}
+.mc-assistant-log{height:300px;max-height:47vh;min-height:155px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;border:1px solid var(--mc-border);border-radius:12px;padding:12px;background:#0a1422;scrollbar-width:thin;scrollbar-color:#45617a transparent}
+.mc-assistant-message{border-left:2px solid var(--mc-accent);background:var(--mc-card);border-radius:10px;padding:10px 12px;max-width:97%;align-self:flex-start;overflow-wrap:anywhere;min-width:0}
+.mc-assistant-user{border-left:0;border-right:2px solid #91abff;background:var(--mc-user);align-self:flex-end}
+.mc-assistant-meta{font-size:11px;letter-spacing:.25px;font-weight:700;color:var(--mc-muted);margin:0 0 5px}
+.mc-assistant-message p{margin:0;white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:var(--mc-ink)}
+.mc-assistant-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mc-assistant-links a{display:inline-flex;align-items:center;gap:4px;background:#102a32;color:#a5f8e5;text-decoration:none;border:1px solid #305d62;border-radius:8px;padding:5px 8px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.mc-assistant-links a:after{content:"↗";font-size:11px;opacity:.8}
+.mc-assistant-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.mc-assistant input,.mc-assistant button{min-width:0;font:inherit;color:var(--mc-ink)}
+.mc-assistant input{width:100%;min-height:42px;background:#0a1422;border:1px solid var(--mc-border);border-radius:10px;padding:10px 12px}
+.mc-assistant button{cursor:pointer;border:1px solid var(--mc-border);background:#1b2b41;border-radius:9px;padding:8px 11px}
+.mc-assistant button:hover,.mc-assistant-links a:hover{background:#294259}
+.mc-assistant button[data-assistant-send]{background:var(--mc-accent);color:#082820;border:0;font-weight:750;min-height:42px}
+.mc-assistant button:disabled{opacity:.55;cursor:wait}
+.mc-assistant input:focus-visible,.mc-assistant button:focus-visible,.mc-assistant a:focus-visible{outline:2px solid var(--mc-accent);outline-offset:2px}
+.mc-assistant-quick{display:flex;flex-wrap:wrap;gap:6px}
+.mc-assistant-quick button{font-size:12px;line-height:1.3;padding:6px 10px;}
+.mc-assistant-privacy{font-size:11.5px;color:var(--mc-muted);margin:0;line-height:1.55}
+.mc-assistant-state{color:#dfc193;min-height:16px;font-size:12px;margin:0}
+@media(max-width:440px){.mc-assistant-message{max-width:100%;padding:9px 10px}.mc-assistant-log{height:255px}.mc-assistant-form{gap:6px}.mc-assistant-form input{font-size:16px}}
+/* Floating widget has a unique scope and does not modify host page styles. */
+[data-mc1271-widget]{--widget-bg:#101c2e;--widget-border:#34506a;--widget-ink:#eef7ff;position:fixed;z-index:5000;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--widget-ink)}
+[data-mc1271-widget] *{box-sizing:border-box}
+[data-mc1271-widget] [hidden]{display:none!important}
+[data-mc1271-widget] .mc-widget-toggle{color:#07271e;background:#75e7ce;border:0;border-radius:999px;padding:12px 16px;font:700 14px/1.4 "Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px #0006;cursor:pointer}
+[data-mc1271-widget] .mc-widget-toggle:focus-visible,[data-mc1271-widget] .mc-widget-close:focus-visible{outline:2px solid #75e7ce;outline-offset:3px}
+[data-mc1271-widget] .mc-widget-panel{width:min(370px,calc(100vw - 32px));max-height:calc(100dvh - 92px);overflow:auto;margin-bottom:10px;padding:14px;background:var(--widget-bg);border:1px solid var(--widget-border);border-radius:16px;box-shadow:0 18px 55px #0007}
+[data-mc1271-widget] .mc-widget-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+[data-mc1271-widget] .mc-widget-head strong{font-size:14px;color:#e9f6ff}
+[data-mc1271-widget] .mc-widget-close{border:1px solid #3d5672;border-radius:8px;color:#dceaff;background:#1c2f47;font:inherit;cursor:pointer;padding:5px 8px}
+[data-mc1271-widget] .mc-assistant-log{height:235px;max-height:34dvh}
+[data-mc1271-widget] .mc-assistant-privacy{font-size:11px}
+[data-mc1271-widget] .mc-assistant-quick button{font-size:11px;padding:5px 7px}
+@media(max-width:400px){[data-mc1271-widget]{bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right))}[data-mc1271-widget] .mc-widget-panel{width:calc(100vw - 20px)}}</style>
+<div data-mc1271-widget>
+ <section class="mc-widget-panel" data-widget-panel role="region" aria-label="MC1271 Studio website assistant" hidden>
+  <div class="mc-widget-head"><strong data-widget-title>MC1271 · 官网小助手</strong><button type="button" class="mc-widget-close" data-widget-close aria-label="Close assistant">✕</button></div>
+  <div class="mc-assistant" data-assistant-root>
+ <div class="mc-assistant-log" data-assistant-log role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>
+ <div class="mc-assistant-quick" aria-label="Common questions">
+  <button type="button" data-quick-cn="如何下载软件？" data-quick-en="How do I download software?">如何下载软件？</button>
+  <button type="button" data-quick-cn="如何使用 Web Playground？" data-quick-en="How do I use Web Playground?">如何使用 Web Playground？</button>
+  <button type="button" data-quick-cn="如何联系工作室？" data-quick-en="How do I contact the studio?">如何联系工作室？</button>
+ </div>
+ <form class="mc-assistant-form" data-assistant-form autocomplete="off">
+  <input type="text" maxlength="400" data-assistant-question aria-label="你的问题" placeholder="询问公开产品…" autocomplete="off" required>
+  <button type="submit" data-assistant-send>提问</button>
+ </form>
+ <p class="mc-assistant-state" data-assistant-state role="status" aria-live="polite"></p>
+ <p class="mc-assistant-privacy" data-assistant-privacy></p>
+</div>
+  <p class="mc-assistant-privacy"><a href="/contact" style="color:#a5f8e5;text-decoration:none" data-widget-contact>联系工作室 ↗</a></p>
+ </section>
+ <button type="button" class="mc-widget-toggle" data-widget-toggle aria-expanded="false">官网小助手</button>
+</div>
+<script>"use strict";
+(function(){
+const OFFICIAL_HOST="mc1271.dpdns.org";
+const GH_HOST="github.com";
+const ROUTES=new Set(["/","/contact","/playground","/downloads","/minecraft","/mods","/other","/software","/tools","/sitemap.xml","/llms.txt"]);
+const labels={
+ cn:{prompt:"询问官网、下载、产品版本或联系方式…",send:"提问",loading:"正在查询官方助手…",server:"官网助手 · 在线回复",fallback:"本地 FAQ · 离线规则",question:"你的问题",error:"网络或助手暂不可用，已使用本地 FAQ。",empty:"请输入公开产品相关问题。",tooLong:"请将问题控制在 400 字符以内。",privacy:"问题会发送到本站助手 API。请只询问公开产品，不要发送密码、证件、密钥、个人资料或联系方式。",intro:"你好！可以询问公开产品、下载位置和使用入口。在线服务不可用时，我会使用本地 FAQ，而不是假装 AI 已回复。",assistant:"官网小助手",quick:"常见问题",close:"关闭",open:"官网小助手",links:"官方链接",limit:"已保留最近的问答。"},
+ en:{prompt:"Ask about downloads, products, versions or contacts…",send:"Ask",loading:"Checking the website assistant…",server:"Website assistant · online response",fallback:"Local FAQ · offline rules",question:"Your question",error:"The online assistant is unavailable; local FAQ used instead.",empty:"Ask a question about a public product.",tooLong:"Keep questions within 400 characters.",privacy:"Questions are sent to the website assistant API. Ask about public products only. Never send passwords, IDs, keys, personal data or contact details.",intro:"Hello! Ask about public projects, downloads and official pages. When the online service is unavailable, I use a local FAQ rather than pretending an AI replied.",assistant:"Website assistant",quick:"Common questions",close:"Close",open:"Website assistant",links:"Official links",limit:"Recent questions and replies are retained in this view."}
+};
+const text=(lang,key)=>labels[lang==="en"?"en":"cn"][key]||key;
+function safeURL(raw){
+ if(typeof raw!=="string"||raw.length>2048||!raw.trim()||raw!==raw.trim()||/[\u0000-\u0020\u007f\\]/.test(raw)||/%(?:00|0a|0d|2f|5c|2e)/i.test(raw)||raw.startsWith("//")||/(?:^|\/)\.{1,2}(?:\/|$|[?#])/.test(raw))return null;
+ let rootRelative=raw.startsWith("/");
+ if(!rootRelative&&!/^https:\/\//i.test(raw))return null;
+ let u;try{u=new URL(raw,location.origin)}catch{return null}
+ if(u.username||u.password||(!rootRelative&&(u.port||u.protocol!=="https:"))||(rootRelative&&u.origin!==location.origin))return null;
+ let canonicalPath=u.pathname.length>1?u.pathname.replace(/\/$/,""):u.pathname;
+ if(rootRelative||u.hostname===OFFICIAL_HOST){
+  if(!rootRelative&&u.origin!=="https://"+OFFICIAL_HOST)return null;
+  if(!ROUTES.has(canonicalPath)&&!/^\/local-download\/[a-f0-9]{64}$/i.test(canonicalPath))return null;
+  for(let [k,v] of u.searchParams){if(k!=="lang"||!["zh","en"].includes(v))return null}
+  return rootRelative?canonicalPath+u.search+u.hash:"https://"+OFFICIAL_HOST+canonicalPath+u.search+u.hash;
+ }
+ if(u.origin==="https://"+GH_HOST&&/^\/mc1271-studio(?:\/[-A-Za-z0-9._~%/]+)?\/?$/i.test(u.pathname)){
+  return u.href;
+ }
+ return null;
+}
+function safeLinks(list){
+ if(!Array.isArray(list))return [];
+ const seen=new Set(),result=[];
+ for(const item of list.slice(0,20)){
+  if(!item||typeof item.label!=="string"||!item.label.trim())continue;
+  const url=safeURL(item.url);if(!url||seen.has(url))continue;
+  seen.add(url);result.push({label:item.label.trim().slice(0,90),url});if(result.length>=6)break;
+ }
+ return result;
+}
+const L=(c,e,url,lang)=>({label:lang==="en"?e:c,url});
+function faq(raw,lang){
+ const q=raw.toLocaleLowerCase();
+ const reply=(cn,en,links)=>({answer:lang==="en"?en:cn,links:links.map(x=>L(x[0],x[1],x[2],lang))});
+ if(/密码|密钥|证件|token|password|secret|身份证|api.?key|private key|credential/.test(q))
+  return reply("为保护隐私，我不处理密码、证件、令牌或密钥。请删除敏感信息后重新询问公开产品问题。","For privacy, I do not handle passwords, IDs, tokens or keys. Remove sensitive information and ask about public products instead.",[]);
+ if(/联系|邮件|邮箱|qq|contact|email|support|客服|反馈|bug|报错|建议/.test(q))
+  return reply("可以使用官网联系表单（明确同意后才转发留言），或通过工作室公开邮箱 build@mc1271.dpdns.org、QQ 3662973142 联系。请勿发送密码、证件或密钥。","Use the website contact form, which forwards messages only after explicit consent, or the studio’s public email build@mc1271.dpdns.org and QQ 3662973142. Never send passwords, IDs or keys.",[["联系页","Contact","/contact"]]);
+ if(/playground|网页编程|在线编程|在线编辑|浏览器|web.?ide/.test(q))
+  return reply("Web Playground 在浏览器中运行 MC1271 兼容子集，支持编辑、运行、JSON/集合、颜色、3D 和 UI 示例。不是完整桌面编译器，也不支持 Shell 或网络调用。","Web Playground runs a compatible MC1271 subset in the browser, including editing, execution, JSON/collections, colors, 3D and UI examples. It is not a full desktop compiler and does not support Shell or network calls.",[["Web Playground","Web Playground","/playground"],["语言仓库","Language repository","https://github.com/mc1271-studio/MC1271-Language"]]);
+ if(/语言|编程|studio|compiler|language|sdk|winget|编辑器/.test(q))
+  return reply("MC1271 Language 与 Studio 是独立语言和编辑器项目。官网提供正式版下载，GitHub Releases 标明正式版与预览版；实际版本与 WinGet 上架状态以官方发布记录为准。","MC1271 Language and Studio are an independent language and editor project. The website provides official downloads and GitHub Releases labels stable and preview editions. Check current release records for exact versions and WinGet availability.",[["官方下载","Official downloads","/downloads"],["Language Releases","Language Releases","https://github.com/mc1271-studio/MC1271-Language/releases"],["在线编程","Web Playground","/playground"]]);
+ if(/启动器|launcher|mod|minecraft|我的世界|模组/.test(q))
+  return reply("MC1271 Launcher 与 Minecraft 模组是独立项目。请使用官网 Minecraft 或模组区查看公开信息、适配情况与下载；不要将 MC1271 Studio 与启动器混淆。","MC1271 Launcher and Minecraft mods are separate projects. Use the website Minecraft or Mods sections for public information, compatibility and downloads. Studio and Launcher are distinct.",[["Minecraft","Minecraft","/minecraft"],["模组","Mods","/mods"],["官方下载","Downloads","/downloads"]]);
+ if(/orbitrush|飞行|飞机|flight|aircraft/.test(q))
+  return reply("OrbitRush 是 MC1271 Studio 的飞行游戏。Windows、Android 等已发布平台和兼容信息请查看官方 Release；iOS 预览和正式版不同。","OrbitRush is the studio's flight game. Check the official releases for published Windows, Android and other platform compatibility. iOS previews are distinct from stable releases.",[["OrbitRush Release","OrbitRush Releases","https://github.com/mc1271-studio/OrbitRush/releases"],["官方下载","Downloads","/downloads"]]);
+ if(/签名|signer|signature|证书|工具|tool/.test(q))
+  return reply("官网工具区列出已发布的工作室工具。签名需使用你自己的有效证书，勿上传私钥或密码。","The Tools section lists the studio's published tools. Signing requires your own valid certificate; never upload private keys or passwords.",[["工具区","Tools","/tools"],["GitHub","Official GitHub","https://github.com/mc1271-studio"]]);
+ if(/下载|安装|更新|版本|download|install|update|release|version/.test(q))
+  return reply("请从官网下载区或工作室官方 GitHub Release 获取对应平台的文件。不要把预览版当作正式版；下载后可核对公开的 SHA-256（如已提供）。","Use the official download section or studio GitHub Releases to choose your platform. Preview and stable releases are distinct; verify published SHA-256 hashes where available.",[["官方下载","Official downloads","/downloads"],["GitHub","Official GitHub","https://github.com/mc1271-studio"]]);
+ if(/你好|您好|hello|hi\b|hey/.test(q))
+  return reply("你好！我可以帮助你找到官方产品、下载、网页编程和联系方式。","Hello! I can help you find official projects, downloads, Web Playground and contacts.",[["官网首页","Official homepage","/"],["下载","Downloads","/downloads"],["联系","Contact","/contact"]]);
+ return reply("本地 FAQ 暂时无法准确回答这个问题。你可以查看官网与官方仓库，或通过联系页留下非敏感反馈。","The local FAQ cannot answer this accurately. Check the official website and repository, or leave non-sensitive feedback through the contact page.",[["官网","Official website","/"],["GitHub","Official GitHub","https://github.com/mc1271-studio"],["联系页","Contact","/contact"]]);
+}
+function preventSensitive(q){
+ // Concrete high-risk patterns only; ordinary product questions about signing/passwords still receive FAQ.
+ return /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16})\b|(?:密码|password|secret|token|api[_ -]?key|密钥)\s*[:=]\s*\S{5,}|\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b|\b\d{17}[0-9Xx]\b|\b1[3-9]\d{9}\b/i.test(q);
+}
+async function jsonPost(url,payload,timeout=12000){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
+  if(!res.ok||!(res.headers.get("content-type")||"").toLowerCase().includes("application/json"))throw Error("response");
+  const raw=await res.text();if(raw.length>40000)throw Error("response size");
+  const data=JSON.parse(raw);
+  if(!data||data.ok!==true)throw Error("confirmation");
+  return data;
+ }finally{clearTimeout(timer)}
+}
+function initAssistant(root,options={}){
+ if(!root||root.dataset.mcInitialized==="true")return null;
+ root.dataset.mcInitialized="true";
+ const qs=s=>root.querySelector(s);
+ const form=qs("[data-assistant-form]"),input=qs("[data-assistant-question]"),list=qs("[data-assistant-log]"),state=qs("[data-assistant-state]"),send=qs("[data-assistant-send]"),privacy=qs("[data-assistant-privacy]");
+ let lang=options.lang==="en"?"en":"cn",busy=false,stateKey=null;
+ function stateText(key){stateKey=key;state.textContent=key==="sensitive"?(lang==="en"?"Sensitive-looking information was not sent. Remove it and try again.":"检测到疑似敏感信息，未发送。请删去后重试。"):key?text(lang,key):""}
+ function add(role,answer,source,links=[]){
+  const item=document.createElement("div");item.className="mc-assistant-message "+(role==="user"?"mc-assistant-user":"mc-assistant-answer");
+  const title=document.createElement("div");title.className="mc-assistant-meta";title.textContent=source;
+  const content=document.createElement("p");content.textContent=answer;
+  item.append(title,content);
+  if(links.length){const nav=document.createElement("nav");nav.className="mc-assistant-links";nav.setAttribute("aria-label",text(lang,"links"));for(const link of links){const a=document.createElement("a");a.href=link.url;a.textContent=link.label;a.rel="noopener noreferrer";nav.append(a)}item.append(nav)}
+  list.append(item);while(list.children.length>16)list.firstElementChild.remove();
+  list.scrollTop=list.scrollHeight;
+ }
+ function setLang(v){
+  lang=v==="en"?"en":"cn";root.lang=lang==="en"?"en":"zh-Hans";input.placeholder=text(lang,"prompt");input.setAttribute("aria-label",text(lang,"question"));send.textContent=text(lang,"send");privacy.textContent=text(lang,"privacy");for(const e of root.querySelectorAll("[data-assistant-label]"))e.textContent=text(lang,e.dataset.assistantLabel);
+  if(stateKey)stateText(stateKey);const quick=root.querySelectorAll("[data-quick-cn]");for(const btn of quick)btn.textContent=lang==="en"?btn.dataset.quickEn:btn.dataset.quickCn;
+ }
+ async function ask(q){
+  if(busy)return;
+  q=String(q).trim();if(!q){stateText("empty");input.focus();return}
+  if(q.length>400){stateText("tooLong");input.focus();return}
+  if(preventSensitive(q)){stateText("sensitive");return}
+  busy=true;send.disabled=true;input.disabled=true;stateText("loading");
+  add("user",q,text(lang,"question"));input.value="";
+  const replyLang=lang;
+  try{
+   const data=await jsonPost("/api/assistant",{question:q});
+   if(typeof data.answer!=="string"||!data.answer.trim()||data.answer.length>8000)throw Error("Invalid answer");
+   // Always render untrusted strings as text; URLs are independently allowlisted.
+   add("assistant",data.answer.trim(),text(replyLang,"server"),safeLinks(data.links));
+   stateText(null);
+  }catch{
+   const offline=faq(q,replyLang);
+   add("assistant",offline.answer,text(replyLang,"fallback"),safeLinks(offline.links));
+   stateText("error");
+  }finally{busy=false;send.disabled=false;input.disabled=false;if(root.closest("[hidden]")===null)input.focus()}
+ }
+ form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});
+ for(const btn of root.querySelectorAll("[data-quick-cn]"))btn.addEventListener("click",()=>{if(!busy)ask(lang==="en"?btn.dataset.quickEn:btn.dataset.quickCn)});
+ setLang(lang);
+ add("assistant",text(lang,"intro"),text(lang,"assistant"));
+ return{setLang,ask};
+}
+window.MC1271Assistant=Object.freeze({init:initAssistant,safeURL,faq,jsonPost,preventSensitive});
+})();</script>
+<script>
+(function(){
+const root=document.currentScript.previousElementSibling?.previousElementSibling;
+if(!root||!root.hasAttribute("data-mc1271-widget")||root.dataset.mcWidgetInitialized==="true")return;
+root.dataset.mcWidgetInitialized="true";
+const q=s=>root.querySelector(s),panel=q("[data-widget-panel]"),toggle=q("[data-widget-toggle]"),close=q("[data-widget-close]");
+const lang=new URL(location.href).searchParams.get("lang")==="en"||(document.documentElement.lang||"").toLowerCase().startsWith("en")?"en":"cn";
+const assistant=window.MC1271Assistant.init(q("[data-assistant-root]"),{lang});
+if(lang==="en"){toggle.textContent="Website assistant";q("[data-widget-title]").textContent="MC1271 · Website assistant";q("[data-widget-contact]").textContent="Contact the studio ↗";q("[data-widget-contact]").href="/contact?lang=en"}
+panel.id="mc1271-floating-assistant-"+Math.random().toString(36).slice(2,9);toggle.setAttribute("aria-controls",panel.id);
+function open(next){panel.hidden=!next;toggle.setAttribute("aria-expanded",String(next));if(next)q("[data-assistant-question]").focus();else toggle.focus()}
+toggle.onclick=()=>open(panel.hidden);close.onclick=()=>open(false);root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();open(false)}});
+})();
+</script>
